@@ -1,23 +1,10 @@
+import Link from 'next/link'
+import { ArrowRight, CalendarCheck, Check, Clock3, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react'
+import { PublicHeader, Logo } from '@/components/brand'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+
 export default function Page() {
-  return (
-    <main className="relative flex min-h-screen items-center justify-center bg-[color:light-dark(#fff,#000)] text-[color:light-dark(#000,#fff)]">
-      <svg
-        aria-hidden="true"
-        className="size-20"
-        fill="none"
-        viewBox="0 0 20 20"
-        xmlns="http://www.w3.org/2000/svg"
-        stroke="currentColor"
-        strokeWidth="0.5"
-      >
-        <path
-          d="M14.2 14.2H17V6.9375C17 4.76288 15.2371 3 13.0625 3H5.8V5.8M14.2 14.2V7.79063L7.79062 14.2H14.2ZM14.2 14.2V17H6.9375C4.76288 17 3 15.2371 3 13.0625V5.8H5.8M5.8 5.8V12.2313L12.2313 5.8H5.8Z"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <p className="absolute left-1/2 top-[calc(50%+56px)] -translate-x-1/2 whitespace-nowrap text-sm font-medium text-muted-foreground">
-        Your v0 generation will show here.
-      </p>
-    </main>
-  )
+  return <><PublicHeader /><main><section className="mesh overflow-hidden"><div className="mx-auto grid min-h-[760px] max-w-7xl items-center gap-14 px-4 py-20 md:px-8 lg:grid-cols-[1.05fr_.95fr]"><div><Badge variant="secondary" className="mb-6">Built in Jamaica, for your pace</Badge><h1 className="max-w-3xl text-balance font-serif text-5xl font-semibold leading-[.98] tracking-[-.04em] md:text-7xl">Your craft deserves a calmer calendar.</h1><p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">SwiffMint gives independent service businesses a polished booking page, smart availability and fewer WhatsApp back-and-forths.</p><div className="mt-8 flex flex-wrap gap-3"><Button size="lg" render={<Link href="/signup" />} nativeButton={false}>Create your booking page <ArrowRight data-icon="inline-end" /></Button><Button size="lg" variant="outline" render={<Link href="/b/cobalt-studio" />} nativeButton={false}>Try the demo</Button></div><div className="mt-8 flex flex-wrap gap-5 text-sm text-muted-foreground"><span className="flex items-center gap-2"><Check className="size-4 text-primary" />Free to start</span><span className="flex items-center gap-2"><Check className="size-4 text-primary" />No card required</span></div></div><div className="relative mx-auto w-full max-w-xl"><div className="glass rotate-2 rounded-2xl border p-4 shadow-2xl shadow-primary/10"><div className="rounded-xl bg-card p-6"><div className="flex items-start justify-between"><div><p className="font-serif text-2xl font-semibold">Cobalt Studio</p><p className="text-sm text-muted-foreground">Kingston 6 · Barber & loc care</p></div><span className="size-3 rounded-full bg-primary" /></div><div className="mt-8 grid grid-cols-3 gap-2">{['Tue 14','Wed 15','Thu 16'].map((d,i)=><div key={d} className={`rounded-lg border p-3 text-center ${i===1?'border-primary bg-primary text-primary-foreground':''}`}><p className="text-xs opacity-70">{d.split(' ')[0]}</p><p className="mt-1 font-semibold tabular-nums">{d.split(' ')[1]}</p></div>)}</div><div className="mt-6 grid grid-cols-2 gap-2">{['9:00 AM','10:30 AM','1:00 PM','2:30 PM'].map((t,i)=><div key={t} className={`rounded-lg border p-3 text-center text-sm tabular-nums ${i===2?'bg-secondary font-semibold':''}`}>{t}</div>)}</div><Button className="mt-6 w-full">Continue to details</Button></div></div><div className="glass absolute -bottom-8 -left-4 rounded-xl border p-4 shadow-xl md:-left-12"><div className="flex items-center gap-3"><div className="flex size-10 items-center justify-center rounded-full bg-accent"><MessageCircle className="size-5" /></div><div><p className="text-sm font-semibold">Booking confirmed</p><p className="text-xs text-muted-foreground">WhatsApp reminder queued</p></div></div></div></div></div></section><section id="features" className="mx-auto max-w-7xl px-4 py-24 md:px-8"><div className="max-w-2xl"><p className="text-sm font-semibold uppercase tracking-[.18em] text-primary">Less admin, more momentum</p><h2 className="mt-3 text-balance font-serif text-4xl font-semibold md:text-5xl">Everything your schedule needs. Nothing it doesn&apos;t.</h2></div><div className="mt-12 grid gap-5 md:grid-cols-3">{[[CalendarCheck,'Booking that feels like your brand','Share one beautiful link and let clients choose what works.'],[Clock3,'Availability with boundaries','Set your hours, notice period and blocked dates once.'],[ShieldCheck,'Every detail, remembered','Keep service, client and timing details in one calm view.']].map(([Icon,title,desc])=><Card key={title as string} className="transition-transform hover:-translate-y-1"><CardHeader><div className="mb-6 flex size-11 items-center justify-center rounded-xl bg-secondary"><Icon className="size-5" /></div><CardTitle className="font-serif text-2xl">{title as string}</CardTitle><CardDescription className="leading-relaxed">{desc as string}</CardDescription></CardHeader></Card>)}</div></section><section className="mx-4 mb-8 rounded-2xl bg-foreground text-background md:mx-8"><div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-6 py-16 md:flex-row md:items-center md:px-12"><div><Sparkles className="mb-5 size-8 text-primary" /><h2 className="font-serif text-4xl font-semibold">Ready for a smoother week?</h2><p className="mt-3 opacity-70">Set up your booking page in a few focused minutes.</p></div><Button size="lg" render={<Link href="/signup" />} nativeButton={false}>Start free <ArrowRight data-icon="inline-end" /></Button></div></section></main><footer className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 py-10 text-sm text-muted-foreground md:flex-row md:px-8"><Logo /><p>Made for independent businesses across Jamaica.</p></footer></>
 }
