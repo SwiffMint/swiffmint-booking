@@ -1,12 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { Moon, Sun, Sparkles } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 
 export function Logo({ compact = false }: { compact?: boolean }) {
-  return <Link href="/" className="inline-flex items-center gap-2 font-semibold tracking-tight"><span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"><Sparkles className="size-4" aria-hidden="true" /></span>{!compact && <span className="font-serif text-xl">SwiffMint</span>}</Link>
+  return <Link href="/" className="inline-flex items-center gap-2 font-semibold tracking-tight"><span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"><span aria-hidden="true" className="font-sans font-bold">S</span></span>{!compact && <span className="font-serif text-xl">SwiffMint</span>}</Link>
 }
 
 export function ThemeToggle() {
